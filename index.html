@@ -1,0 +1,1414 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="BizSakhi AI - Voice bookkeeping for women entrepreneurs. Bolo, hisaab apne aap ban jaayega." />
+    <title>BizSakhi AI - Voice Bookkeeping for Women Entrepreneurs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Poppins:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --teal-900: #0b3d3a;
+        --teal-800: #0f514c;
+        --teal-700: #0f766e;
+        --teal-600: #12938a;
+        --teal-100: #d7f0ed;
+        --teal-50: #eaf7f5;
+        --marigold-700: #b45309;
+        --marigold-600: #d97706;
+        --marigold-500: #f59e0b;
+        --marigold-100: #fdeecd;
+        --marigold-50: #fef7e8;
+        --cream: #fdf8f0;
+        --card: #ffffff;
+        --ink: #1f2a2e;
+        --ink-soft: #47585e;
+        --line: #e7ded0;
+        --success: #1a7f37;
+        --danger: #b3261e;
+        --shadow: 0 4px 16px rgba(15, 82, 76, 0.08);
+        --radius: 18px;
+      }
+      html.dark {
+        --teal-900: #d7f0ed;
+        --teal-800: #a8ddd7;
+        --teal-700: #4fc3b8;
+        --teal-600: #6fd4ca;
+        --teal-100: #123f3b;
+        --teal-50: #0e2f2c;
+        --marigold-700: #fbbf24;
+        --marigold-600: #f59e0b;
+        --marigold-500: #fbbf24;
+        --marigold-100: #3a2c0d;
+        --marigold-50: #2a2009;
+        --cream: #101c1e;
+        --card: #17282b;
+        --ink: #f0f5f4;
+        --ink-soft: #b3c4c4;
+        --line: #2a3d40;
+        --success: #4ade80;
+        --danger: #f87171;
+        --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--cream);
+        color: var(--ink);
+        font-family: "Nunito", system-ui, sans-serif;
+        font-size: 17px;
+        line-height: 1.5;
+      }
+      h1, h2, h3 {
+        font-family: "Poppins", system-ui, sans-serif;
+        line-height: 1.2;
+        margin: 0 0 0.5em;
+      }
+      h2 {
+        font-size: clamp(1.5rem, 4vw, 2rem);
+        color: var(--teal-800);
+      }
+      p {
+        margin: 0 0 1em;
+      }
+      a {
+        color: var(--teal-700);
+      }
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      section {
+        padding: 56px 0;
+      }
+      .skip-link {
+        position: absolute;
+        left: -9999px;
+        background: var(--teal-700);
+        color: #fff;
+        padding: 10px 16px;
+        border-radius: 0 0 10px 0;
+        z-index: 100;
+      }
+      .skip-link:focus {
+        left: 0;
+      }
+      :focus-visible {
+        outline: 3px solid var(--marigold-500);
+        outline-offset: 2px;
+      }
+      /* Header */
+      header.site {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: color-mix(in srgb, var(--cream) 88%, transparent);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 0;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: "Poppins", sans-serif;
+        font-weight: 700;
+        font-size: 1.15rem;
+        color: var(--teal-800);
+        text-decoration: none;
+      }
+      .brand .logo {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--teal-700), var(--teal-600));
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font-size: 1.1rem;
+        flex: none;
+      }
+      .nav-links {
+        display: none;
+        gap: 20px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .nav-links a {
+        text-decoration: none;
+        color: var(--ink-soft);
+        font-weight: 600;
+        font-size: 1rem;
+      }
+      .nav-links a:hover {
+        color: var(--teal-700);
+      }
+      .nav-actions {
+        display: flex;
+        gap: 8px;
+      }
+      .icon-btn {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        width: 42px;
+        height: 42px;
+        font-size: 1.15rem;
+        cursor: pointer;
+        color: var(--ink);
+        display: grid;
+        place-items: center;
+        transition: transform 0.15s ease, border-color 0.15s ease;
+      }
+      .icon-btn:hover {
+        transform: translateY(-1px);
+        border-color: var(--teal-600);
+      }
+      @media (min-width: 820px) {
+        .nav-links {
+          display: flex;
+        }
+      }
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 13px 24px;
+        border-radius: 999px;
+        border: 2px solid transparent;
+        font-family: "Nunito", sans-serif;
+        font-size: 1.05rem;
+        font-weight: 700;
+        cursor: pointer;
+        text-decoration: none;
+        transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(15, 118, 110, 0.25);
+      }
+      .btn-primary {
+        background: var(--teal-700);
+        color: #ffffff;
+      }
+      .btn-accent {
+        background: var(--marigold-500);
+        color: #3a2503;
+      }
+      .btn-ghost {
+        background: transparent;
+        color: var(--teal-700);
+        border-color: var(--teal-600);
+      }
+      html.dark .btn-ghost {
+        color: var(--teal-600);
+      }
+      .btn-sm {
+        padding: 8px 18px;
+        font-size: 0.95rem;
+      }
+      /* Hero */
+      .hero {
+        padding: 64px 0 56px;
+        background:
+          radial-gradient(600px 300px at 90% 0%, var(--marigold-50), transparent),
+          radial-gradient(500px 300px at 0% 100%, var(--teal-50), transparent);
+      }
+      .hero-grid {
+        display: grid;
+        gap: 32px;
+        align-items: center;
+      }
+      @media (min-width: 820px) {
+        .hero-grid {
+          grid-template-columns: 1.2fr 1fr;
+        }
+      }
+      .eyebrow {
+        display: inline-block;
+        background: var(--marigold-100);
+        color: var(--marigold-700);
+        font-weight: 700;
+        font-size: 0.9rem;
+        padding: 6px 14px;
+        border-radius: 999px;
+        margin-bottom: 16px;
+      }
+      .hero h1 {
+        font-size: clamp(2rem, 6vw, 3.1rem);
+        color: var(--teal-800);
+      }
+      .hero .tagline {
+        font-size: clamp(1.15rem, 3vw, 1.4rem);
+        font-weight: 700;
+        color: var(--marigold-600);
+        margin-bottom: 12px;
+      }
+      .hero .sub {
+        color: var(--ink-soft);
+        font-size: 1.1rem;
+        max-width: 34rem;
+      }
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 24px;
+      }
+      .hero-card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 22px;
+      }
+      .hero-card h3 {
+        font-size: 1rem;
+        color: var(--ink-soft);
+        font-family: "Nunito", sans-serif;
+        font-weight: 700;
+      }
+      .bubble {
+        background: var(--teal-50);
+        border: 1px solid var(--teal-100);
+        border-radius: 14px 14px 14px 4px;
+        padding: 12px 16px;
+        margin: 10px 0;
+        font-style: italic;
+      }
+      .bubble.ai {
+        background: var(--marigold-50);
+        border-color: var(--marigold-100);
+        border-radius: 14px 14px 4px 14px;
+        font-style: normal;
+      }
+      /* Cards / grids */
+      .grid-3 {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: 1fr;
+      }
+      .grid-4 {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: 1fr;
+      }
+      @media (min-width: 640px) {
+        .grid-3 {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .grid-4 {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (min-width: 900px) {
+        .grid-4 {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 22px;
+        transition: transform 0.2s ease;
+      }
+      .card:hover {
+        transform: translateY(-3px);
+      }
+      .card .emoji {
+        font-size: 1.9rem;
+        display: block;
+        margin-bottom: 10px;
+      }
+      .card h3 {
+        font-size: 1.12rem;
+        margin-bottom: 6px;
+      }
+      .card p {
+        color: var(--ink-soft);
+        margin: 0;
+        font-size: 1rem;
+      }
+      .step-num {
+        display: inline-grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: var(--teal-700);
+        color: #fff;
+        font-weight: 800;
+        margin-bottom: 10px;
+      }
+      /* Demo section */
+      .demo-panel {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 22px;
+      }
+      .demo-panel label {
+        font-weight: 700;
+        display: block;
+        margin-bottom: 8px;
+      }
+      .input-row {
+        display: flex;
+        gap: 10px;
+        align-items: stretch;
+      }
+      textarea {
+        flex: 1;
+        min-height: 88px;
+        resize: vertical;
+        font: inherit;
+        padding: 12px 14px;
+        border-radius: 14px;
+        border: 1.5px solid var(--line);
+        background: var(--cream);
+        color: var(--ink);
+      }
+      textarea:focus {
+        border-color: var(--teal-600);
+      }
+      .mic-btn {
+        flex: none;
+        width: 56px;
+        border-radius: 14px;
+        border: 1.5px solid var(--line);
+        background: var(--cream);
+        color: var(--teal-700);
+        font-size: 1.4rem;
+        cursor: pointer;
+      }
+      .mic-btn[aria-pressed="true"] {
+        background: var(--danger);
+        color: #fff;
+        border-color: var(--danger);
+        animation: pulse 1.2s infinite;
+      }
+      @keyframes pulse {
+        50% { box-shadow: 0 0 0 8px rgba(179, 38, 30, 0.15); }
+      }
+      .hint {
+        font-size: 0.92rem;
+        color: var(--ink-soft);
+        margin-top: 8px;
+      }
+      .demo-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 14px;
+      }
+      .status {
+        margin-top: 12px;
+        font-weight: 700;
+        min-height: 1.4em;
+      }
+      .status.ok { color: var(--success); }
+      .status.err { color: var(--danger); }
+      /* Tables */
+      .table-wrap {
+        overflow-x: auto;
+        margin-top: 16px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 1rem;
+      }
+      th, td {
+        text-align: left;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--line);
+        white-space: nowrap;
+      }
+      th {
+        font-family: "Poppins", sans-serif;
+        font-size: 0.88rem;
+        color: var(--teal-800);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      td.num {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .tag {
+        display: inline-block;
+        padding: 3px 12px;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 0.88rem;
+      }
+      .tag.sale { background: var(--teal-100); color: var(--teal-800); }
+      .tag.expense { background: var(--marigold-100); color: var(--marigold-700); }
+      html.dark .tag.sale { color: var(--teal-600); }
+      html.dark .tag.expense { color: var(--marigold-500); }
+      .row-remove {
+        background: none;
+        border: none;
+        color: var(--danger);
+        font-size: 1.1rem;
+        cursor: pointer;
+        padding: 4px 8px;
+      }
+      /* Dashboard */
+      .kpi-grid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(2, 1fr);
+      }
+      @media (min-width: 820px) {
+        .kpi-grid {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+      .kpi {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 18px;
+      }
+      .kpi .label {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--ink-soft);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .kpi .value {
+        font-family: "Poppins", sans-serif;
+        font-size: clamp(1.3rem, 3.5vw, 1.7rem);
+        font-weight: 700;
+        color: var(--teal-800);
+        margin-top: 6px;
+      }
+      .kpi.profit .value { color: var(--success); }
+      .chart-card {
+        margin-top: 20px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 22px;
+      }
+      .chart-box {
+        position: relative;
+        height: 300px;
+      }
+      .empty-note {
+        text-align: center;
+        color: var(--ink-soft);
+        padding: 30px 10px;
+      }
+      /* Price calculator */
+      .price-grid {
+        display: grid;
+        gap: 20px;
+      }
+      @media (min-width: 820px) {
+        .price-grid {
+          grid-template-columns: 1fr 1fr;
+          align-items: center;
+        }
+      }
+      .field {
+        margin-bottom: 16px;
+      }
+      .field label {
+        display: block;
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+      .field input {
+        width: 100%;
+        padding: 12px 14px;
+        font: inherit;
+        border-radius: 12px;
+        border: 1.5px solid var(--line);
+        background: var(--cream);
+        color: var(--ink);
+      }
+      .field input:focus {
+        border-color: var(--teal-600);
+      }
+      .price-result {
+        background: var(--teal-50);
+        border: 1.5px dashed var(--teal-600);
+        border-radius: var(--radius);
+        padding: 26px;
+        text-align: center;
+      }
+      .price-result .big {
+        font-family: "Poppins", sans-serif;
+        font-size: clamp(2rem, 6vw, 2.6rem);
+        font-weight: 800;
+        color: var(--teal-700);
+      }
+      /* Loan report */
+      .report-card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 28px;
+        max-width: 720px;
+        margin: 0 auto;
+      }
+      .report-card h3 {
+        border-bottom: 2px solid var(--teal-700);
+        padding-bottom: 10px;
+      }
+      .report-line {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 0;
+        border-bottom: 1px dashed var(--line);
+        flex-wrap: wrap;
+      }
+      .report-line strong {
+        font-variant-numeric: tabular-nums;
+      }
+      .disclaimer {
+        background: var(--marigold-50);
+        border-left: 4px solid var(--marigold-500);
+        padding: 12px 16px;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        margin-top: 18px;
+      }
+      /* Impact */
+      .sdg {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+      }
+      .sdg-badge {
+        flex: none;
+        width: 52px;
+        height: 52px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font-family: "Poppins", sans-serif;
+        font-weight: 800;
+        font-size: 0.8rem;
+        text-align: center;
+        line-height: 1.1;
+        padding: 4px;
+      }
+      .sdg-badge.sdg8 { background: #a21942; }
+      .sdg-badge.sdg5 { background: #ff3a21; }
+      .sdg-badge.sdg9 { background: #fd6925; }
+      .fact {
+        background: var(--teal-50);
+        border: 1px solid var(--teal-100);
+        border-radius: 14px;
+        padding: 14px 18px;
+        margin-top: 18px;
+        font-size: 1rem;
+      }
+      /* Responsible AI + About */
+      .check-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .check-list li {
+        display: flex;
+        gap: 10px;
+        padding: 10px 0;
+        border-bottom: 1px dashed var(--line);
+      }
+      .check-list li::before {
+        content: "✓";
+        color: var(--success);
+        font-weight: 800;
+      }
+      .about-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 16px;
+      }
+      /* Footer */
+      footer.site {
+        background: var(--teal-800);
+        color: #eaf7f5;
+        padding: 30px 0;
+        text-align: center;
+        font-size: 0.95rem;
+      }
+      footer.site a {
+        color: var(--marigold-500);
+      }
+      /* Print: show only the loan report */
+      @media print {
+        body * {
+          visibility: hidden;
+        }
+        #loan-report, #loan-report * {
+          visibility: visible;
+        }
+        #loan-report {
+          position: absolute;
+          inset: 0;
+          box-shadow: none;
+          border: none;
+          max-width: none;
+        }
+        .no-print {
+          display: none !important;
+        }
+      }
+    </style>
+    <meta property="og:image" content="https://bolt.new/static/og_default.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site">
+      <div class="wrap nav">
+        <a class="brand" href="#top">
+          <span class="logo" aria-hidden="true">बि</span>
+          BizSakhi AI
+        </a>
+        <ul class="nav-links">
+          <li><a href="#problem">Problem</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#demo">Demo</a></li>
+          <li><a href="#dashboard">Dashboard</a></li>
+          <li><a href="#impact">Impact</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="icon-btn" id="theme-btn" type="button" aria-pressed="false" aria-label="Switch to dark mode" title="Light / Dark mode">🌙</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- 1. HERO -->
+      <section class="hero" id="top">
+        <div class="wrap hero-grid">
+          <div>
+            <span class="eyebrow">AICW Fellowship 2026 · Chanakya University</span>
+            <h1>BizSakhi AI</h1>
+            <p class="tagline">"Bolo, hisaab apne aap ban jaayega"</p>
+            <p class="sub">
+              Voice bookkeeping for women entrepreneurs. Apne business ki sale aur kharcha
+              boliye - Hindi mein ya apni bhasha mein. BizSakhi banayega ledger, profit,
+              price suggestion aur loan-readiness report.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#demo">Try Demo</a>
+              <a class="btn btn-ghost" href="#how">Yeh kaise kaam karta hai</a>
+            </div>
+          </div>
+          <div class="hero-card" role="img" aria-label="Example conversation: a woman speaks her sales, and BizSakhi AI creates a ledger entry">
+            <h3>Aisi chalti hai BizSakhi</h3>
+            <div class="bubble">"Aaj 50 tiffin becheen, 2500 rupaye aaye; 800 ka sabzi aur atta kharida."</div>
+            <div class="bubble ai">✅ Ledger ready: Sale - Tiffin ₹2,500 · Expense - Sabzi &amp; atta ₹800. Aaj ka profit: ₹1,700</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. PROBLEM -->
+      <section id="problem">
+        <div class="wrap">
+          <h2>Problem kya hai?</h2>
+          <p>Lakhs of women in India run home-based businesses - tiffin service, tailoring, handicrafts - but keep no written record of sales and expenses.</p>
+          <div class="grid-3">
+            <div class="card">
+              <span class="emoji" aria-hidden="true">📓</span>
+              <h3>No written records</h3>
+              <p>Accounting apps are in English and feel complicated. Hisaab sirf yaad mein rehta hai - kabhi kaagaz par nahi.</p>
+            </div>
+            <div class="card">
+              <span class="emoji" aria-hidden="true">🏦</span>
+              <h3>Hard to get a loan</h3>
+              <p>Bank se loan lene ke liye records chahiye. Bina ledger ke, banks cannot see the business is real and steady.</p>
+            </div>
+            <div class="card">
+              <span class="emoji" aria-hidden="true">💰</span>
+              <h3>Wrong pricing</h3>
+              <p>Cost aur margin samajh ke keemat lagana mushkil hai. Many women underprice their work and lose profit without knowing.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. HOW IT WORKS -->
+      <section id="how" style="background: var(--teal-50);">
+        <div class="wrap">
+          <h2>Yeh kaise kaam karta hai</h2>
+          <p>Chaar aasan steps - sirf boliye, baaki BizSakhi sambhal lega.</p>
+          <div class="grid-4">
+            <div class="card">
+              <span class="step-num" aria-hidden="true">1</span>
+              <h3>Speak</h3>
+              <p>Apni bhasha mein boliye - "Aaj 50 tiffin becheen..." Mic button dabaiye ya type kijiye.</p>
+            </div>
+            <div class="card">
+              <span class="step-num" aria-hidden="true">2</span>
+              <h3>AI extracts</h3>
+              <p>BizSakhi sun kar samajhta hai: kya becha, kya kharida, kitne rupaye.</p>
+            </div>
+            <div class="card">
+              <span class="step-num" aria-hidden="true">3</span>
+              <h3>Confirm</h3>
+              <p>Aap table check kijiye aur Confirm dabaiye. Galti ho toh pehle hi sudhaar sakti hain.</p>
+            </div>
+            <div class="card">
+              <span class="step-num" aria-hidden="true">4</span>
+              <h3>Profit &amp; report</h3>
+              <p>Dashboard par profit dikhta hai, aur loan-readiness report bhi ban jaata hai.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. LIVE DEMO -->
+      <section id="demo">
+        <div class="wrap">
+          <h2>Live Demo</h2>
+          <p>Neeche apna hisaab type kijiye ya mic dabakar boliye (Hindi - hi-IN). Yeh sab sample data hai - sirf aapke browser mein rehta hai, kahin save nahi hota.</p>
+          <div class="demo-panel">
+            <label for="entry-input">Aaj ka hisaab boliye ya likhiye</label>
+            <div class="input-row">
+              <textarea
+                id="entry-input"
+                aria-describedby="entry-hint"
+                placeholder="Example: Aaj 50 tiffin becheen, 2500 rupaye aaye; 800 ka sabzi aur atta kharida."
+              ></textarea>
+              <button class="mic-btn" id="mic-btn" type="button" aria-pressed="false" aria-label="Boliye - voice input (Hindi)">🎤</button>
+            </div>
+            <p class="hint" id="entry-hint">Tip: har entry ko comma (,) ya semicolon (;) se alag kijiye. "Rupaye", "ka", "kharida", "beche" jaise shabd BizSakhi samajhta hai.</p>
+            <div class="demo-actions">
+              <button class="btn btn-primary" id="parse-btn" type="button">Samjho (Parse)</button>
+              <button class="btn btn-accent" id="confirm-btn" type="button" disabled>Confirm &amp; Ledger mein daalo</button>
+              <button class="btn btn-ghost btn-sm" id="sample-btn" type="button">Sample data load karo</button>
+            </div>
+            <p class="status" id="parse-status" role="status" aria-live="polite"></p>
+
+            <div class="table-wrap">
+              <table id="extract-table" hidden>
+                <caption class="hint" style="text-align:left">Neeche wali table check kijiye. Sahi lag raha hai? "Confirm" dabaiye.</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Type</th>
+                    <th scope="col">Item</th>
+                    <th scope="col">Qty</th>
+                    <th scope="col">Amount (₹)</th>
+                  </tr>
+                </thead>
+                <tbody id="extract-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <h3 style="margin-top:36px; color: var(--teal-800);">Aapka Ledger <span class="tag expense" style="vertical-align:middle">Sample data</span></h3>
+          <div class="demo-panel">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Date</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Item</th>
+                    <th scope="col">Qty</th>
+                    <th scope="col">Amount (₹)</th>
+                    <th scope="col"><span class="no-print">Remove</span></th>
+                  </tr>
+                </thead>
+                <tbody id="ledger-body"></tbody>
+              </table>
+            </div>
+            <p class="empty-note" id="ledger-empty">Ledger abhi khaali hai. Upar se entry confirm kijiye ya "Sample data load karo" dabaiye.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. DASHBOARD -->
+      <section id="dashboard" style="background: var(--teal-50);">
+        <div class="wrap">
+          <h2>Dashboard</h2>
+          <p>Yeh numbers aapke ledger se apne aap update hote hain. <span class="tag sale">Sample data</span></p>
+          <div class="kpi-grid">
+            <div class="kpi">
+              <span class="label">Total Sales</span>
+              <div class="value" id="kpi-sales">₹0</div>
+            </div>
+            <div class="kpi">
+              <span class="label">Total Expenses</span>
+              <div class="value" id="kpi-expenses">₹0</div>
+            </div>
+            <div class="kpi profit">
+              <span class="label">Net Profit</span>
+              <div class="value" id="kpi-profit">₹0</div>
+            </div>
+            <div class="kpi">
+              <span class="label">Profit Margin</span>
+              <div class="value" id="kpi-margin">0%</div>
+            </div>
+          </div>
+          <div class="chart-card">
+            <h3 style="font-size:1.05rem; color: var(--teal-800);">Din-wise Sales vs Expenses</h3>
+            <div class="chart-box">
+              <canvas id="ledger-chart" role="img" aria-label="Bar chart of daily sales and expenses from the ledger"></canvas>
+            </div>
+            <p class="empty-note" id="chart-empty" hidden>Ledger khaali hai - confirm ki hui entries yahan chart banengi.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. PRICE SUGGESTION -->
+      <section id="pricing">
+        <div class="wrap">
+          <h2>Price Suggestion</h2>
+          <p>Sahi keemat lagaiye - cost aur margin batayein, price apne aap banegi.</p>
+          <div class="price-grid">
+            <div class="card">
+              <div class="field">
+                <label for="cost-input">Cost per unit (₹)</label>
+                <input type="number" id="cost-input" min="0" step="0.5" placeholder="Example: 40" />
+              </div>
+              <div class="field">
+                <label for="margin-input">Target margin (%)</label>
+                <input type="number" id="margin-input" min="0" max="95" step="1" placeholder="Example: 20" />
+              </div>
+            </div>
+            <div class="price-result" role="status" aria-live="polite">
+              <p style="margin-bottom:4px; font-weight:700; color: var(--ink-soft);">Suggested price</p>
+              <div class="big" id="price-output">₹ -</div>
+              <p class="hint" style="margin-top:8px;">Price = Cost ÷ (1 − margin)<br />Example: ₹40 cost, 20% margin = ₹50</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. LOAN-READINESS REPORT -->
+      <section id="loan" style="background: var(--teal-50);">
+        <div class="wrap">
+          <h2>Loan-Readiness Report</h2>
+          <p>Bank ke liye ek-page summary - aapke ledger se apne aap banti hai. <span class="tag sale">Sample data</span></p>
+          <div class="report-card" id="loan-report">
+            <h3>BizSakhi Business Summary</h3>
+            <p class="hint" id="report-date"></p>
+            <div class="report-line"><span>Months of records</span><strong id="rep-months">0</strong></div>
+            <div class="report-line"><span>Total sales</span><strong id="rep-sales">₹0</strong></div>
+            <div class="report-line"><span>Total expenses</span><strong id="rep-expenses">₹0</strong></div>
+            <div class="report-line"><span>Net profit</span><strong id="rep-profit">₹0</strong></div>
+            <div class="report-line"><span>Average monthly profit</span><strong id="rep-avg">₹0</strong></div>
+            <div class="report-line"><span>Entries recorded</span><strong id="rep-entries">0</strong></div>
+            <div class="disclaimer">
+              Indicative only. This is not a credit score or a lending decision. Actual loan
+              decisions are made by banks and lenders based on their own rules.
+            </div>
+            <div class="no-print" style="margin-top:20px;">
+              <button class="btn btn-primary" id="print-btn" type="button">🖨️ Print / Save as PDF</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. IMPACT -->
+      <section id="impact">
+        <div class="wrap">
+          <h2>Impact</h2>
+          <p>BizSakhi AI supports the UN Sustainable Development Goals.</p>
+          <div class="grid-3">
+            <div class="card">
+              <div class="sdg">
+                <span class="sdg-badge sdg8" aria-label="SDG 8 primary focus">SDG 8</span>
+                <div>
+                  <h3>Decent Work &amp; Growth <span class="tag sale">Primary</span></h3>
+                  <p>Targets 8.3 (jobs and entrepreneurship support) and 8.10 (access to finance for small businesses).</p>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="sdg">
+                <span class="sdg-badge sdg5" aria-label="SDG 5 secondary focus">SDG 5</span>
+                <div>
+                  <h3>Gender Equality <span class="tag expense">Secondary</span></h3>
+                  <p>Helping women entrepreneurs gain financial confidence and independence.</p>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="sdg">
+                <span class="sdg-badge sdg9" aria-label="SDG 9 secondary focus">SDG 9</span>
+                <div>
+                  <h3>Industry &amp; Innovation <span class="tag expense">Secondary</span></h3>
+                  <p>Bringing simple, inclusive digital tools to small home-based enterprises.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="fact">
+            📊 About <strong>3.07 crore</strong> women-led enterprises were registered on Udyam by 28 Feb 2026.
+          </div>
+          <div class="fact">
+            📊 About <strong>1.43 crore</strong> SHGs (self-help groups) were savings-linked with banks in FY 2024-25.
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. RESPONSIBLE AI -->
+      <section id="responsible" style="background: var(--teal-50);">
+        <div class="wrap">
+          <h2>Responsible AI</h2>
+          <div class="card" style="max-width:720px;">
+            <ul class="check-list">
+              <li>Synthetic data only - is demo mein koi real customer ya business data use nahi hota.</li>
+              <li>Every entry is confirmed by the user - AI kabhi bina poochhe ledger mein kuch nahi daalta.</li>
+              <li>No personal data stored - sab kuch sirf aapke browser ki memory mein rehta hai, page band hone par mit jaata hai.</li>
+              <li>AI figures are verified against the ledger - dashboard aur report sirf confirmed entries se bante hain.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. ABOUT -->
+      <section id="about">
+        <div class="wrap">
+          <h2>About</h2>
+          <div class="card" style="max-width:720px;">
+            <p style="font-size:1.1rem;"><strong>Nandini Singh</strong><br />
+            AICW Fellowship 2026 · Chanakya University</p>
+            <p style="color: var(--ink-soft);">Guide: Hrishikesh Mahure</p>
+            <div class="about-links">
+              <a class="btn btn-ghost btn-sm" href="#" aria-label="GitHub repository link (placeholder)">GitHub (link coming soon)</a>
+              <a class="btn btn-ghost btn-sm" href="#" aria-label="Demo video link (placeholder)">Demo video (link coming soon)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <p style="margin-bottom:6px;"><strong>BizSakhi AI</strong> - "Bolo, hisaab apne aap ban jaayega"</p>
+        <p style="margin:0;">Student prototype. Not a financial product.</p>
+        <p style="margin:8px 0 0; opacity:.8;">AICW Fellowship 2026 · Chanakya University · Nandini Singh</p>
+      </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
+    <script>
+      "use strict";
+
+      /* ---------- Theme ---------- */
+      var themeBtn = document.getElementById("theme-btn");
+      function applyTheme(dark) {
+        document.documentElement.classList.toggle("dark", dark);
+        themeBtn.setAttribute("aria-pressed", String(dark));
+        themeBtn.textContent = dark ? "☀️" : "🌙";
+        themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+      }
+      var stored = null;
+      try { stored = localStorage.getItem("bizsakhi-theme"); } catch (e) { /* ignore */ }
+      var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      applyTheme(stored ? stored === "dark" : prefersDark);
+      themeBtn.addEventListener("click", function () {
+        if (typeof renderDashboard === "function" && ledger.length) renderDashboard();
+      });
+      themeBtn.addEventListener("click", function () {
+        var dark = !document.documentElement.classList.contains("dark");
+        applyTheme(dark);
+        try { localStorage.setItem("bizsakhi-theme", dark ? "dark" : "light"); } catch (e) { /* ignore */ }
+      });
+
+      /* ---------- In-memory ledger ---------- */
+      var ledger = []; // {id, date, type, item, qty, amount}
+      var pendingRows = [];
+      var nextId = 1;
+
+      var fmt = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
+      function inr(n) { return fmt.format(Math.round(n)); }
+
+      var STOP = new Set(["aaj", "kal", "today", "yesterday", "aur", "and", "ka", "ki", "ke", "mein", "me", "se", "rupaye", "rupaya", "rupees", "rs", "₹", "the", "a"]);
+      var VERBS = /\b(kharida|kharcha|becheen|beche|becha|bikri|aaye|aaya|mila|spent|bought|kharid|kharch|lagaa|laga|sale|sold|kar|diya|liye)\b/gi;
+
+      /* Rule-based parser: chunks split by , or ;. Sale/expense detected from keywords,
+         amount = number attached to rupaye/rs/₹/ka, item = remaining words. */
+      function parseEntry(text) {
+        var rows = [];
+        var chunks = text.split(/[;,\n]/);
+        var lastType = "sale";
+        var pendingSale = null; // sale chunk with qty+item but no amount yet
+
+        chunks.forEach(function (raw) {
+          var chunk = raw.trim();
+          if (!chunk) return;
+          var lower = " " + chunk.toLowerCase() + " ";
+
+          var isExpense = /(kharid|kharch|khurch|lagaa|laga|spent|buy|bought|cost)/.test(lower);
+          var isSale = /(bech|bikri|bik|aaye|aaya|mila|sale|sold|kamai|earned)/.test(lower);
+          var type = isExpense ? "expense" : (isSale ? "sale" : lastType);
+          lastType = type;
+
+          var words = chunk.split(/\s+/).filter(function (w) {
+            return w && !STOP.has(w.toLowerCase().replace(/[.]/g, ""));
+          });
+
+          var amountMatch = chunk.match(/(\d+(?:\.\d+)?)\s*(?:rupaye|rupaya|rupees|rs|₹|ka\b)/i);
+          var numbers = chunk.match(/\d+(?:\.\d+)?/g) || [];
+          var amount = null;
+          var qty = null;
+
+          if (amountMatch) {
+            amount = parseFloat(amountMatch[1]);
+            var rest = numbers.filter(function (n) { return parseFloat(n) !== amount; });
+            if (rest.length) qty = parseFloat(rest[0]);
+          } else if (type === "sale" && numbers.length) {
+            // e.g. "50 tiffin becheen" - quantity only, amount comes in the next chunk
+            qty = parseFloat(numbers[0]);
+            var itemWords = words.filter(function (w) { return !/^\d+(?:\.\d+)?$/.test(w); });
+            pendingSale = { type: "sale", item: itemWords.join(" ").replace(VERBS, "").trim() || "Sale", qty: qty, amount: null };
+            return;
+          }
+
+          var itemWords2 = words.filter(function (w) {
+            return !/^\d+(?:\.\d+)?$/.test(w);
+          });
+          var item = itemWords2.join(" ").replace(VERBS, "").replace(/[.\s]+$/, "").trim();
+
+          if (pendingSale && type === "sale") {
+            rows.push({
+              type: "sale",
+              item: pendingSale.item || (item || "Sale"),
+              qty: pendingSale.qty,
+              amount: amount || 0
+            });
+            pendingSale = null;
+          } else {
+            if (pendingSale && pendingSale.amount === null && type !== "sale") {
+              // pending sale never got an amount - drop it silently
+              pendingSale = null;
+            }
+            rows.push({
+              type: type,
+              item: item || (type === "sale" ? "Sale" : "Expense"),
+              qty: qty,
+              amount: amount || 0
+            });
+          }
+        });
+        return rows.filter(function (r) { return r.amount > 0; });
+      }
+
+      /* ---------- Demo UI ---------- */
+      var input = document.getElementById("entry-input");
+      var statusEl = document.getElementById("parse-status");
+      var extractTable = document.getElementById("extract-table");
+      var extractBody = document.getElementById("extract-body");
+      var confirmBtn = document.getElementById("confirm-btn");
+
+      document.getElementById("parse-btn").addEventListener("click", function () {
+        var text = input.value.trim();
+        pendingRows = [];
+        extractBody.innerHTML = "";
+        extractTable.hidden = true;
+        confirmBtn.disabled = true;
+
+        if (!text) {
+          statusEl.textContent = "Pehle kuch likhiye ya boliye.";
+          statusEl.className = "status err";
+          return;
+        }
+        pendingRows = parseEntry(text);
+        if (!pendingRows.length) {
+          statusEl.textContent = "Samajh nahi aaya. Amount ke saath 'rupaye' ya 'ka' likhiye, jaise '2500 rupaye aaye'.";
+          statusEl.className = "status err";
+          return;
+        }
+        pendingRows.forEach(function (r) {
+          var tr = document.createElement("tr");
+          tr.innerHTML =
+            '<td><span class="tag ' + r.type + '">' + (r.type === "sale" ? "Sale" : "Expense") + "</span></td>" +
+            "<td>" + escapeHtml(r.item) + "</td>" +
+            '<td class="num">' + (r.qty || "-") + "</td>" +
+            '<td class="num">' + inr(r.amount) + "</td>";
+          extractBody.appendChild(tr);
+        });
+        extractTable.hidden = false;
+        confirmBtn.disabled = false;
+        statusEl.textContent = pendingRows.length + " entry(ies) mili. Check karke Confirm dabaiye.";
+        statusEl.className = "status ok";
+      });
+
+      confirmBtn.addEventListener("click", function () {
+        var today = new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+        pendingRows.forEach(function (r) {
+          ledger.push({
+            id: nextId++,
+            date: today,
+            type: r.type,
+            item: r.item,
+            qty: r.qty,
+            amount: r.amount
+          });
+        });
+        pendingRows = [];
+        extractBody.innerHTML = "";
+        extractTable.hidden = true;
+        confirmBtn.disabled = true;
+        input.value = "";
+        statusEl.textContent = "Ledger mein add ho gaya! ✅";
+        statusEl.className = "status ok";
+        renderAll();
+      });
+
+      document.getElementById("sample-btn").addEventListener("click", function () {
+        // Clearly-labelled sample data (fictional, for demonstration only)
+        var days = ["1 Nov", "8 Nov", "15 Nov", "22 Nov", "29 Nov"];
+        var samples = [
+          { type: "sale", item: "Tiffin", qty: 50, amount: 2500 },
+          { type: "expense", item: "Sabzi & atta", qty: null, amount: 800 },
+          { type: "sale", item: "Blouse stitching", qty: 6, amount: 1800 },
+          { type: "expense", item: "Thread & buttons", qty: null, amount: 350 },
+          { type: "sale", item: "Tiffin", qty: 55, amount: 2750 },
+          { type: "expense", item: "Sabzi & atta", qty: null, amount: 850 },
+          { type: "sale", item: "Cotton bags", qty: 20, amount: 3000 },
+          { type: "expense", item: "Cloth", qty: null, amount: 1400 }
+        ];
+        samples.forEach(function (s, i) {
+          ledger.push({
+            id: nextId++,
+            date: days[i % days.length],
+            type: s.type,
+            item: s.item,
+            qty: s.qty,
+            amount: s.amount
+          });
+        });
+        statusEl.textContent = "Sample data load ho gaya (demo ke liye - real nahi).";
+        statusEl.className = "status ok";
+        renderAll();
+      });
+
+      var ledgerBody = document.getElementById("ledger-body");
+      var ledgerEmpty = document.getElementById("ledger-empty");
+
+      function renderLedger() {
+        ledgerBody.innerHTML = "";
+        ledgerEmpty.hidden = ledger.length > 0;
+        ledger.forEach(function (r) {
+          var tr = document.createElement("tr");
+          tr.innerHTML =
+            "<td>" + escapeHtml(r.date) + "</td>" +
+            '<td><span class="tag ' + r.type + '">' + (r.type === "sale" ? "Sale" : "Expense") + "</span></td>" +
+            "<td>" + escapeHtml(r.item) + "</td>" +
+            '<td class="num">' + (r.qty || "-") + "</td>" +
+            '<td class="num">' + inr(r.amount) + "</td>" +
+            '<td class="no-print"><button class="row-remove" type="button" data-id="' + r.id + '" aria-label="Remove entry: ' + escapeHtml(r.item) + '">✕</button></td>';
+          ledgerBody.appendChild(tr);
+        });
+      }
+
+      ledgerBody.addEventListener("click", function (e) {
+        var btn = e.target.closest(".row-remove");
+        if (!btn) return;
+        var id = Number(btn.getAttribute("data-id"));
+        ledger = ledger.filter(function (r) { return r.id !== id; });
+        renderAll();
+      });
+
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+
+      /* ---------- Dashboard ---------- */
+      var chart = null;
+      function renderDashboard() {
+        var sales = 0, expenses = 0;
+        ledger.forEach(function (r) {
+          if (r.type === "sale") sales += r.amount;
+          else expenses += r.amount;
+        });
+        var profit = sales - expenses;
+        var margin = sales > 0 ? (profit / sales) * 100 : 0;
+        document.getElementById("kpi-sales").textContent = inr(sales);
+        document.getElementById("kpi-expenses").textContent = inr(expenses);
+        document.getElementById("kpi-profit").textContent = inr(profit);
+        document.getElementById("kpi-margin").textContent = margin.toFixed(1) + "%";
+
+        // group by date label
+        var byDate = {};
+        ledger.forEach(function (r) {
+          if (!byDate[r.date]) byDate[r.date] = { sale: 0, expense: 0 };
+          byDate[r.date][r.type] += r.amount;
+        });
+        var labels = Object.keys(byDate);
+        var saleData = labels.map(function (d) { return byDate[d].sale; });
+        var expData = labels.map(function (d) { return byDate[d].expense; });
+        var empty = labels.length === 0;
+        document.getElementById("chart-empty").hidden = !empty;
+
+        var canvas = document.getElementById("ledger-chart");
+        canvas.style.display = empty ? "none" : "block";
+        if (empty || typeof Chart === "undefined") return;
+
+        var styles = getComputedStyle(document.documentElement);
+        var teal = styles.getPropertyValue("--teal-700").trim() || "#0f766e";
+        var marigold = styles.getPropertyValue("--marigold-500").trim() || "#f59e0b";
+        var inkSoft = styles.getPropertyValue("--ink-soft").trim() || "#47585e";
+
+        if (chart) chart.destroy();
+        chart = new Chart(canvas, {
+          type: "bar",
+          data: {
+            labels: labels,
+            datasets: [
+              { label: "Sales (₹)", data: saleData, backgroundColor: teal, borderRadius: 8 },
+              { label: "Expenses (₹)", data: expData, backgroundColor: marigold, borderRadius: 8 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: { beginAtZero: true, ticks: { color: inkSoft, callback: function (v) { return "₹" + v; } }, grid: { color: styles.getPropertyValue("--line").trim() } },
+              x: { ticks: { color: inkSoft }, grid: { display: false } }
+            },
+            plugins: { legend: { labels: { color: inkSoft, font: { size: 13 } } } }
+          }
+        });
+      }
+
+      /* ---------- Loan report ---------- */
+      function renderReport() {
+        var sales = 0, expenses = 0;
+        var months = new Set();
+        ledger.forEach(function (r) {
+          if (r.type === "sale") sales += r.amount;
+          else expenses += r.amount;
+          months.add(r.date);
+        });
+        var profit = sales - expenses;
+        var monthCount = Math.max(months.size, 0);
+        var avg = monthCount > 0 ? profit / monthCount : 0;
+        document.getElementById("report-date").textContent =
+          "Generated on " + new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }) + " (sample data)";
+        document.getElementById("rep-months").textContent = monthCount;
+        document.getElementById("rep-sales").textContent = inr(sales);
+        document.getElementById("rep-expenses").textContent = inr(expenses);
+        document.getElementById("rep-profit").textContent = inr(profit);
+        document.getElementById("rep-avg").textContent = inr(avg);
+        document.getElementById("rep-entries").textContent = ledger.length;
+      }
+
+      document.getElementById("print-btn").addEventListener("click", function () {
+        window.print();
+      });
+
+      function renderAll() {
+        renderLedger();
+        renderDashboard();
+        renderReport();
+      }
+
+      /* ---------- Price suggestion ---------- */
+      var costInput = document.getElementById("cost-input");
+      var marginInput = document.getElementById("margin-input");
+      var priceOut = document.getElementById("price-output");
+      function updatePrice() {
+        var cost = parseFloat(costInput.value);
+        var margin = parseFloat(marginInput.value);
+        if (isNaN(cost) || cost < 0 || isNaN(margin) || margin < 0 || margin >= 100) {
+          priceOut.textContent = "₹ -";
+          return;
+        }
+        priceOut.textContent = inr(cost / (1 - margin / 100));
+      }
+      costInput.addEventListener("input", updatePrice);
+      marginInput.addEventListener("input", updatePrice);
+
+      /* ---------- Voice input (Web Speech API, hi-IN) ---------- */
+      var micBtn = document.getElementById("mic-btn");
+      var recognition = null;
+      var listening = false;
+      var SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (SpeechRecognition) {
+        recognition = new SpeechRecognition();
+        recognition.lang = "hi-IN";
+        recognition.interimResults = false;
+        recognition.maxAlternates = 1;
+        recognition.addEventListener("result", function (e) {
+          var said = e.results[0][0].transcript;
+          input.value = (input.value ? input.value + " " : "") + said;
+        });
+        recognition.addEventListener("end", function () {
+          listening = false;
+          micBtn.setAttribute("aria-pressed", "false");
+        });
+        recognition.addEventListener("error", function () {
+          listening = false;
+          micBtn.setAttribute("aria-pressed", "false");
+          statusEl.textContent = "Mic se sun nahi paaya. Phir se koshish kijiye ya type kijiye.";
+          statusEl.className = "status err";
+        });
+      } else {
+        micBtn.addEventListener("click", function () {
+          statusEl.textContent = "Is browser mein voice input available nahi hai. Type karke use kijiye.";
+          statusEl.className = "status err";
+        });
+        micBtn.disabled = true;
+      }
+      micBtn.addEventListener("click", function () {
+        if (!recognition) return;
+        if (listening) {
+          recognition.stop();
+          return;
+        }
+        listening = true;
+        micBtn.setAttribute("aria-pressed", "true");
+        statusEl.textContent = "Sun rahi hoon... boliye!";
+        statusEl.className = "status ok";
+        try {
+          recognition.start();
+        } catch (e) {
+          listening = false;
+          micBtn.setAttribute("aria-pressed", "false");
+        }
+      });
+
+      renderAll();
+      window.addEventListener("load", renderDashboard);
+    </script>
+  </body>
+</html>
